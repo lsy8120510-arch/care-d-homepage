@@ -229,7 +229,14 @@ CareD
 </div>
 <div style="background: #0C1218; border: 1px solid #7CC4FF; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; color: #B7C4CC">투자·제휴, 기관 도입, 서비스 이용 문의를 받습니다.</p>
-<p style="margin: 6px 0 0; color: #FFCF99; border: 1px dashed #A8743A; padding: 10px 14px">[대표 문의 이메일]</p>
+<a href="mailto:flod202411@gmail.com?subject=%5B%EC%BC%80%EC%96%B4D%20%EB%AC%B8%EC%9D%98%5D%20" style="margin-top: 6px; font-size: clamp(18px, 1.6vw, 22px); font-weight: 500; color: #FFFFFF; text-decoration: none; word-break: break-all">flod202411@gmail.com</a>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px">
+<a href="mailto:flod202411@gmail.com?subject=%5B%EC%BC%80%EC%96%B4D%20%EB%AC%B8%EC%9D%98%5D%20" style="background: #7CC4FF; color: #06121C; text-decoration: none; font-weight: 700; padding: 0 24px; min-height: 48px; display: inline-flex; align-items: center; border-radius: 999px">메일 보내기</a>
+<button type="button" id="copy-email" style="font: inherit; font-weight: 500; color: #FFFFFF; background: transparent; border: 1px solid #3A4A56; padding: 0 22px; min-height: 48px; border-radius: 999px; cursor: pointer">주소 복사</button>
+</div>
+<script>
+(function(){var b=document.getElementById('copy-email');if(!b)return;b.addEventListener('click',function(){var t='flod202411@gmail.com';var done=function(){b.textContent='복사됨';setTimeout(function(){b.textContent='주소 복사'},1800)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){prompt('이메일 주소',t)})}else{prompt('이메일 주소',t)}})})();
+</script>
 </div>
 </div>
 </section>
