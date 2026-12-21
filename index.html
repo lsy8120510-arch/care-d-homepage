@@ -23,6 +23,8 @@ a:focus-visible{outline:2px solid #FFB86B;outline-offset:3px}
 .cd-orbit{animation:cd-dash 28s linear infinite}
 .cd-node{animation:cd-pulse 3.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.cd-orbit,.cd-node{animation:none}}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.rv.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -270,5 +272,44 @@ CareD
 </footer>
 
 </div>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var groups = [
+    '#tech p:has(+ h2), #tech h2, #tech h2 + p',
+    '#tech ol > li',
+    '#tech ol + div',
+    '#about p:has(+ h2), #about h2, #about h2 + p',
+    '#about [style*="minmax(min(300px"] > div',
+    '#proof p:has(+ h2), #proof h2, #proof h2 ~ strong, #proof h2 ~ strong + p',
+    '#proof dl > div',
+    '#proof ul > li',
+    '#trust p:has(+ h2), #trust h2',
+    '#trust [style*="minmax(min(300px"] > div',
+    '#contact p:has(+ h2), #contact h2',
+    '#contact [style*="border: 1px solid #7CC4FF"]'
+  ];
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  groups.forEach(function(sel){
+    var els;
+    try { els = document.querySelectorAll(sel); } catch(err) { return; }
+    var n = 0;
+    Array.prototype.forEach.call(els, function(el){
+      if(el.classList.contains('rv')) return;
+      if(el.getBoundingClientRect().top < vh * 0.92) return;
+      el.classList.add('rv');
+      el.style.transitionDelay = (Math.min(n, 5) * 90) + 'ms';
+      n++;
+      io.observe(el);
+    });
+  });
+})();
+</script>
 </body>
 </html>
